@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hant" data-newyear="2027">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#e2f1e6">
+  <meta name="description" content="從你的單字表出發，練習多益單字與文法。">
+  <title>多益練習室</title>
+  <link rel="icon" href="./tower.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./season.css">
+  <link rel="stylesheet" href="./newyear.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <svg class="glass-filters" width="0" height="0" aria-hidden="true"></svg>
+  <div id="page-scroll" class="page-scroll">
+  <header class="top">
+    <div class="top-inner">
+      <button class="brand" data-action="home"><span class="brand-mark" aria-hidden="true">T</span><span>多益練習室<small>STUDY ROOM</small></span></button>
+      <div class="top-actions">
+        <button class="glass-control" data-action="theme" id="theme-toggle" aria-label="切換深淺色"></button>
+        <div class="profile-tools" id="profile-tools" hidden>
+          <button class="glass-control" data-action="profile-menu" id="current-profile" aria-expanded="false" aria-controls="profile-menu"></button>
+          <div id="profile-menu" class="profile-menu" role="group" aria-label="身分選單" hidden>
+            <button type="button" data-action="skip">跳過此測驗</button>
+            <button type="button" data-action="changelog" aria-haspopup="dialog" aria-controls="changelog-dialog">更新日誌<span class="notice-dot" id="changelog-dot" hidden></span></button>
+            <button type="button" data-action="reload-page">重整畫面</button>
+            <button type="button" data-action="profiles">登出</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="screen" class="shell study-screen" tabindex="-1"><p class="loading">正在讀取單字表…</p></main>
+  <footer class="shell footer">
+    <span class="footer-version">開源預覽</span>
+    <span>個人練習 · 非官方多益試題</span>
+  </footer>
+  </div>
+  <nav aria-label="主選單" id="practice-nav" class="glass-dock" hidden>
+    <span class="dock-highlight" aria-hidden="true"></span>
+    <button data-action="home" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-6v-5h-4v5H4z"/></svg><span>首頁</span></button>
+    <button data-action="practice" data-nav="practice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h5a3 3 0 0 1 3 3v12a4 4 0 0 0-3-2H4zM20 5h-5a3 3 0 0 0-3 3v12a4 4 0 0 1 3-2h5z"/></svg><span>練習</span></button>
+    <button data-action="stars" data-nav="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.3.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.5l6.3-.9z"/></svg><span>星號</span></button>
+    <button data-action="history" data-nav="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6m7 6V9m7 11V4M3 20h18"/></svg><span>排名</span></button>
+  </nav>
+  <input id="profile-photo" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+  <dialog id="account-dialog" class="study-dialog" aria-labelledby="account-title">
+    <div class="dialog-top"><h2 id="account-title" tabindex="-1" autofocus>新增身分</h2><button class="icon-button" data-action="close-account" aria-label="關閉">×</button></div>
+    <div id="account-content"></div>
+  </dialog>
+  <dialog id="changelog-dialog" class="study-dialog" data-popup-style="fade" aria-labelledby="changelog-title">
+    <div class="dialog-top">
+      <h2 id="changelog-title" tabindex="-1" autofocus>更新日誌</h2>
+      <form method="dialog"><button class="icon-button" aria-label="關閉更新日誌">×</button></form>
+    </div>
+    <div class="changelog-groups" role="group" aria-label="版本系列"></div>
+    <ol class="changelog-list" aria-label="版本紀錄" tabindex="0" reversed>
+      <li><strong>開源預覽</strong><ul><li>本機練習與原創示範題庫。</li></ul></li>
+    </ol>
+  </dialog>
+  <dialog id="usage" class="study-dialog"><h2>使用統計</h2><p style="white-space:pre-line"></p><button class="secondary" data-action="close-study-modal">關閉</button></dialog>
+  <dialog id="custom-dialog" class="study-dialog" aria-labelledby="custom-title">
+    <div class="dialog-top"><h2 id="custom-title" tabindex="-1" autofocus>新增詞條</h2>
+      <form method="dialog"><button class="icon-button" aria-label="關閉新增詞條">×</button></form></div>
+    <form id="custom-form">
+      <label for="custom-word">英文 <span class="required-mark" aria-hidden="true">*</span></label><input id="custom-word" name="word" required maxlength="160" lang="en">
+      <label for="custom-meaning">中文意思 <span class="required-mark" aria-hidden="true">*</span></label><input id="custom-meaning" name="meaning" required maxlength="500">
+      <label for="custom-part">詞性</label><input id="custom-part" name="part" maxlength="100">
+      <p class="form-status" id="custom-status" role="status"></p>
+      <button class="primary" type="submit">新增</button>
+    </form>
+  </dialog>
+  <dialog id="custom-confirm" class="study-dialog" aria-labelledby="custom-confirm-title">
+    <div class="dialog-top"><h2 id="custom-confirm-title" tabindex="-1" autofocus>確認詞條</h2>
+      <form method="dialog"><button class="icon-button" aria-label="返回修改">×</button></form></div>
+    <div id="custom-confirm-content"></div>
+    <div class="dialog-actions">
+      <button class="primary" data-action="accept-custom">是，採用建議</button>
+      <button class="secondary" data-action="keep-custom">否，保留原文</button>
+    </div>
+  </dialog>
+  <dialog id="example-dialog" class="study-dialog" aria-labelledby="example-dialog-title">
+    <div class="dialog-top"><h2 id="example-dialog-title" lang="en" tabindex="-1" autofocus>例句解析</h2>
+      <form method="dialog"><button class="icon-button" aria-label="關閉例句解析">×</button></form></div>
+    <div id="example-dialog-content"></div>
+  </dialog>
+  <template id="term-dialog-template">
+    <dialog class="study-dialog term-dialog">
+      <div class="dialog-top"><h2 lang="en" tabindex="-1" autofocus></h2>
+        <form method="dialog"><button class="icon-button" aria-label="關閉詞條解析">×</button></form></div>
+      <div class="word-content"></div>
+    </dialog>
+  </template>
+  <dialog id="repeat-notice-dialog" class="study-dialog" aria-labelledby="repeat-notice-title">
+    <div class="dialog-top"><h2 id="repeat-notice-title" tabindex="-1" autofocus>重複出題提醒</h2><button class="icon-button" data-action="close-study-modal" aria-label="關閉">×</button></div>
+    <p>因題庫已達上限，後續皆為重複出題。</p>
+    <p class="muted">已為你排好下一回測驗，可以繼續作答。</p><button class="primary" data-action="close-study-modal">繼續測驗</button>
+  </dialog>
+  <dialog id="history-modal" class="study-dialog history-modal" aria-labelledby="history-modal-title">
+    <div class="dialog-top"><h2 id="history-modal-title" tabindex="-1" autofocus>歷史紀錄</h2><button class="icon-button" data-action="close-study-modal" aria-label="關閉">×</button></div>
+    <div id="history-modal-content"></div>
+  </dialog>
+</body>
+</html>

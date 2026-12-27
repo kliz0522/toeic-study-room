@@ -1,0 +1,593 @@
+:root[data-newyear]{--page-top:#e9e8fa;--modal-status-bar-color:#d5d2ea;--paper:#f5f1fb;--card:rgba(255,253,249,.89);--ink:#333653;--muted:#6b6d88;--green:#576da8;--accent:#5b61a3;--accent-fill:#596ba5;--lime:#f4d698;--light-green:#ebe7f7;--line:rgba(91,97,151,.20);--glass:rgba(255,250,244,.24);--word-glass:rgba(255,252,248,.91);--dialog-glass:rgba(251,248,255,.50);--glass-sheen:#ffffff99;--glass-rim:#ffffffe0;--highlight:#fffffff0;--shadow:rgba(47,46,97,.15);--selected-glass:rgba(138,116,190,.17);--glow:#c8b9e638;--glow-two:#f0d6ad35;--red:#a94e66;--red-bg:#fff0f2;--correct-bg:#e2f3ed;--correct-line:#64a88e;--seasonal-primary:#596ba5;--seasonal-secondary:#90723b;--scene-overlay:rgba(239,234,250,.42);color-scheme:light}
+:root[data-newyear][data-theme="dark"]{--page-top:#000000;--modal-status-bar-color:#000000;--paper:#15233d;--card:rgba(28,43,70,.90);--ink:#f7eedf;--muted:#c0c9dc;--green:#efd09a;--accent:#f2d19a;--accent-fill:#d6b779;--lime:#f4d698;--light-green:#344460;--line:rgba(218,199,154,.24);--glass:rgba(30,45,70,.36);--word-glass:rgba(27,41,66,.93);--dialog-glass:rgba(29,43,68,.62);--glass-sheen:#e6eaff30;--glass-rim:#f7e2b566;--highlight:#ffffff70;--shadow:rgba(6,12,30,.32);--selected-glass:rgba(235,210,157,.15);--glow:#a98ad329;--glow-two:#e8bf7424;--red:#ffadbb;--red-bg:#4b3044;--correct-bg:#264b49;--correct-line:#73c0ab;--seasonal-primary:#e5c17c;--seasonal-secondary:#b9baee;--scene-overlay:rgba(11,22,48,.52);color-scheme:dark}
+[data-newyear] body{background:var(--page-top)}
+.newyear-skyline{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(var(--scene-overlay),var(--scene-overlay)),url('./skyline.svg') 79% bottom/cover no-repeat;contain:strict}
+.newyear-fireworks{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;contain:strict}
+[data-newyear] .page-scroll{position:relative;z-index:2}
+[data-newyear] .top-inner{border-bottom-color:var(--line)}
+[data-newyear] .brand-mark,[data-newyear][data-theme="dark"] .brand-mark{background:linear-gradient(145deg,#8ba5d1,#536d9b);color:#fff6df;box-shadow:inset 0 1px 2px #fff6,0 4px 16px var(--shadow)}
+[data-newyear] .brand-mark::after{background:var(--newyear-firework) center/contain no-repeat;left:auto;right:-14px;top:-14px;width:32px;height:32px;border-radius:0;transform:rotate(12deg)}
+[data-newyear] .brand small{color:var(--muted)}
+[data-newyear] .hero{position:relative;grid-template-columns:minmax(0,1fr) 340px;gap:10px;padding:28px 34px;min-height:258px;background-color:var(--card);border-color:var(--line)}
+[data-newyear] .hero h1{font-size:clamp(2rem,4.1vw,3.2rem);max-width:15ch;line-height:1.2;letter-spacing:-.04em}
+[data-newyear] .hero .muted{max-width:31em;line-height:1.8}
+[data-newyear] .hero-art{display:block;width:350px;height:238px;padding:0;border:0;background: url('./tower.svg') center/contain no-repeat;filter:none}
+[data-newyear] .eyebrow,[data-newyear] .mode-tag{color:var(--seasonal-secondary)}
+[data-newyear] :is(.mode,.panel,.example-card){background-color:var(--card);border-color:var(--line)}
+[data-newyear] .mode{min-height:225px}
+[data-newyear] .mode::before{width:64px;height:64px;right:14px;top:16px;background-image:var(--newyear-firework);opacity:.35}
+[data-newyear] .mode:nth-child(2)::before{background-image:var(--newyear-clock)}
+[data-newyear] .mode:nth-child(3)::before{background-image:var(--newyear-confetti)}
+[data-newyear] .primary{color:#fffef8;background:var(--accent-fill)}
+[data-newyear][data-theme="dark"] .primary{color:#202e48}
+[data-newyear] .primary:disabled{color:var(--muted);background:var(--light-green)}
+[data-newyear] .primary:hover{background:color-mix(in srgb,var(--accent-fill),#fff 10%)}
+[data-newyear] .choice::before{background-image:var(--newyear-star)}
+[data-newyear] .choices>li:nth-child(2n) .choice::before{background-image:var(--newyear-sparkler)}
+[data-newyear] .choices>li:nth-child(3n) .choice::before{background-image:var(--newyear-confetti)}
+[data-newyear] .choice.correct{background:var(--correct-bg)}
+[data-newyear] .choice.wrong{background:var(--red-bg)}
+[data-newyear] dialog[data-festive-frame]::before{background-image:var(--newyear-firework);width:88px;height:88px;top:-33px;left:-27px}
+[data-newyear] dialog[data-festive-frame]::after{background-image:var(--newyear-confetti);width:72px;height:72px;right:-20px;bottom:-25px}
+[data-newyear] .study-dialog{background:var(--word-glass);color:var(--ink);border-color:var(--glass-rim)}
+[data-newyear] .study-dialog .dialog-top{background-image:var(--newyear-star)}
+[data-newyear] .profile-menu{background:var(--dialog-glass);color:var(--ink)}
+[data-newyear] .profile-symbol.color-1{background:radial-gradient(circle at 28% 15%,#c8c3ed,#7e83b8 66%,#555e98)}
+[data-newyear] .profile-symbol.color-2{background:radial-gradient(circle at 28% 15%,#efd7a0,#b59b67 66%,#8d744b)}
+[data-newyear] .rank-winner{background:#e8cc8d;color:#443b26}
+[data-newyear] .rank-last{background:#c8ae9d;color:#443427}
+.newyear-greeting{width:min(550px,calc(100vw - 36px));padding:20px 28px 28px;text-align:center}
+.newyear-greeting .dialog-top{display:flex;align-items:center;justify-content:space-between;background:none!important;padding:0!important}
+.newyear-greeting .icon-button{min-width:38px;min-height:38px;font-size:1.6rem}
+.newyear-kicker{font-size:.7rem;font-weight:800;letter-spacing:.14em;color:var(--seasonal-secondary);margin-bottom:8px}
+.newyear-greeting-art{display:block;width:100%;height:auto;max-height:32dvh;object-fit:contain;margin:0 auto 4px}
+.newyear-greeting h2{font-size:clamp(1.4rem,5vw,2rem);line-height:1.3;color:var(--accent);letter-spacing:-.025em}
+.newyear-greeting p{line-height:1.9;margin-bottom:13px}
+.newyear-greeting .newyear-wish{font-size:.88rem;color:var(--muted)}
+.newyear-greeting .christmas-dialog-content>form:last-child{position:sticky;bottom:0;padding:10px 0 1px;background:var(--word-glass);border-radius:12px}
+@media(min-width:601px) and (max-width:800px){[data-newyear] .hero{grid-template-columns:minmax(0,1fr) 46%;padding:25px;min-height:235px}[data-newyear] .hero-art{width:100%;height:215px}[data-newyear] .hero h1{font-size:2rem;max-width:none}[data-newyear] .hero .muted{font-size:.9rem}[data-newyear] .hero .eyebrow{font-size:.65rem;letter-spacing:.09em}}
+.preview-ribbon{position:fixed;z-index:60;left:12px;bottom:12px;padding:6px 10px;border:1px solid var(--glass-rim);border-radius:99px;background:var(--word-glass);color:var(--muted);font-size:11px;box-shadow:0 2px 10px var(--shadow);pointer-events:none}
+@media(max-width:600px){[data-newyear] .hero{grid-template-columns:minmax(0,1fr);gap:0;padding:24px 25px 12px;min-height:0;background-size:720px 930px!important;background-position:center!important}[data-newyear] .hero h1{font-size:2rem;max-width:none;margin-bottom:10px}[data-newyear] .hero .muted{font-size:.94rem}[data-newyear] .hero-art{width:100%;height:175px;margin-top:-2px}[data-newyear] .mode{min-height:225px}.newyear-skyline{background-position:79% bottom}.newyear-greeting{padding:16px 19px 22px}.newyear-greeting-art{max-height:29dvh}.newyear-greeting .newyear-wish{font-size:.82rem}.preview-ribbon{bottom:auto;top:0;left:50%;transform:translateX(-50%);font-size:10px;padding:2px 9px;border-radius:0 0 10px 10px;white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){.newyear-fireworks{display:none}}
+.theme-mode-icon{display:block;width:32px;height:32px;overflow:visible;pointer-events:none}
+.theme-mode-icon .theme-spark{transform-origin:33px 8px;animation:theme-sparkle 2.8s ease-in-out infinite}
+@keyframes theme-sparkle{0%,100%{opacity:.65;transform:scale(.85)}50%{opacity:1;transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.theme-mode-icon .theme-spark{animation:none}}
+
+/* Approved 2026-12-14: use logical screen points (CSS px), not print pt.
+   Preserve the existing Dock, compact controls and continuous glass finish. */
+:root[data-newyear] { --window-radius:52px; }
+:root[data-newyear] :is(dialog,#changelog-dialog,#custom-dialog,.profile-menu,
+ .hero,.mode,.panel,.example-card,.result-banner,.feedback,.resume,
+ .storage-warning,details,.rank-winner,.rank-last) {
+ border-radius:var(--window-radius);
+}
+:root[data-newyear] dialog {padding:32px 40px;}
+:root[data-newyear] .profile-menu {padding:24px 32px;}
+:root[data-newyear] :is(.hero,.mode,.panel,.example-card,.result-banner) {
+ padding-inline:clamp(28px,4vw,40px);
+}
+:root[data-newyear] :is(.feedback,details,.resume,.storage-warning) {padding:24px 36px;}
+:root[data-newyear] #history-modal-content .panel {padding-inline:32px;}
+[data-newyear] .ranking-columns,[data-newyear] .ranking-list li {
+ grid-template-columns:64px minmax(0,1fr) 65px;padding-inline:16px;
+}
+
+/* Match the first painted pixels to the mobile browser chrome, then fade into the sky. */
+:root[data-newyear] .newyear-skyline::before {
+ content:"";position:absolute;inset:0 0 auto;
+ height:calc(env(safe-area-inset-top,0px) + 170px);
+ background:linear-gradient(to bottom,var(--page-top) calc(env(safe-area-inset-top,0px) + 28px),transparent);
+}
+:root[data-newyear] .newyear-fireworks {
+ -webkit-mask-image:linear-gradient(transparent env(safe-area-inset-top,0px),black calc(env(safe-area-inset-top,0px) + 26px));
+ mask-image:linear-gradient(transparent env(safe-area-inset-top,0px),black calc(env(safe-area-inset-top,0px) + 26px));
+}
+:root[data-newyear] :is(button,.choice,.letter,.season-picker,.season-picker a,
+  input,textarea,select,summary,.brand-mark,.profile-symbol,.rank-avatar,
+  .newyear-greeting .christmas-dialog-content>form:last-child):not(#practice-nav *) {
+ border-radius:var(--window-radius);
+}
+:root[data-newyear] :is(.primary,.secondary,.choice,.history-launch){padding-inline:22px}
+:root[data-newyear] .choice{padding-inline-end:42px}
+:root[data-newyear] .listening-choices .choice{padding-inline:4px}
+:root[data-newyear] .choice-review{padding-inline-end:14px}
+:root[data-newyear] .choice-review::before{display:none}
+:root[data-newyear] :is(.ranking-help-button,.notification-enabled){padding-inline:0}
+:root[data-newyear][data-theme="dark"] .newyear-skyline{
+ background:#000 url('./skyline.svg') 79% bottom/cover no-repeat;
+ filter:contrast(1.55) brightness(.68);
+ mask-image:linear-gradient(transparent 6%,#000 26%);
+ -webkit-mask-image:linear-gradient(transparent 6%,#000 26%);
+}
+:root[data-newyear][data-theme="dark"] .newyear-skyline::before{display:none}
+:root[data-newyear] .profile-menu button{text-align:left;justify-content:flex-start}
+[data-newyear] #star-search{width:100%;padding:14px 22px;background:var(--card);color:var(--ink);border:1px solid var(--line);font:inherit}
+[data-newyear] #star-count{padding-left:34px;margin-block:14px}
+.star-columns,.star-columns>div{display:grid;gap:10px 14px;align-items:start;align-content:start}
+.star-columns>div{display:contents}
+:root[data-newyear] .star-columns :is(.starred-row,.personal-item){margin:0;min-width:0;overflow-wrap:anywhere}
+:root[data-newyear] .star-columns .personal-item {
+  position: relative;
+  padding: 0;
+  width: calc(100% - var(--split) * var(--slot));
+}
+:root[data-newyear] .personal-item > .example-card {
+  display: block; width: 100%; min-height: 82px; padding: 19px 32px;
+  background: transparent; border: 0; box-shadow: none;
+  -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+  transform: none;
+}
+:root[data-newyear] .personal-item > .star-inline { margin-inline: calc(32px - 14px * var(--split)); }
+:root[data-newyear] .personal-item .pronunciation { column-gap: calc(6px - 3px * var(--split)); }
+:root[data-newyear] .personal-item .word-content > :last-child { margin-bottom: 19px; }
+/* 單字和圓鈕分開後各自有獨立的玻璃外框，保留中間的透明空隙。 */
+:root[data-newyear] .custom-row {
+  --diameter: clamp(60px, 19vw, 78px);
+  --slot: calc(var(--diameter) * 1.22);
+  --split: 0;
+  grid-template-columns: minmax(0,1fr);
+}
+:root[data-newyear] .custom-row[data-revealed] { --split: 1; }
+:root[data-newyear] .custom-row :is(.example-card,.custom-delete) { touch-action: pan-y pinch-zoom; }
+:root[data-newyear] .custom-row > .custom-delete {
+  inset-inline-end: 0; width: var(--diameter); height: var(--diameter); border-radius: 50%;
+  color: #bd183a; border: 1px solid var(--ny-edge); box-shadow: var(--ny-raised);
+  background: var(--ny-sheen), var(--card);
+  -webkit-backdrop-filter: var(--ny-diffuse); backdrop-filter: var(--ny-diffuse);
+  -webkit-tap-highlight-color: transparent;
+}
+:root[data-newyear][data-theme="dark"] .custom-delete { color: #ff92a1; }
+:root[data-newyear] .custom-delete svg { width: 42%; height: 42%; pointer-events: none; }
+/* 變形期間只畫一片玻璃和一條反光邊，避免交會處透出兩道邊線。 */
+:root[data-newyear] .custom-row[data-morph] > :is(.personal-item,.custom-delete) {
+  background: transparent !important; border-color: transparent; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+:root[data-newyear] .custom-row[data-morph]::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--card); clip-path: var(--glass-outline);
+  -webkit-backdrop-filter: var(--ny-diffuse); backdrop-filter: var(--ny-diffuse);
+}
+:root[data-newyear] .custom-row .swipe-rim {
+  position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
+  pointer-events: none; fill: none; stroke: var(--ny-edge); stroke-width: 1.2;
+  filter: drop-shadow(0 1px 1px var(--ny-bright)) drop-shadow(0 3px 5px var(--ny-shadow));
+}
+:root[data-newyear] .custom-row[data-morph] > .custom-delete {
+  visibility: visible; pointer-events: none; transform: translateX(var(--bubble-x));
+  transition: none;
+}
+:root[data-newyear] .custom-row[data-morph] .custom-delete svg {
+  opacity: var(--icon); transform: scale(calc(.55 + var(--icon) * .45));
+  filter: blur(calc((1 - var(--icon)) * 4px));
+}
+/* 整張收合卡片都是同一顆按鈕，展開後的發音和加星各自保留觸控範圍。 */
+:root[data-newyear] .star-columns .starred-row{padding:0}
+:root[data-newyear] .starred-row > .star-summary{
+  display:block;width:100%;padding:19px 32px;text-align:start;
+  transform:none;box-shadow:none;-webkit-tap-highlight-color:transparent;
+  border:0;background:transparent;overflow-wrap:anywhere;
+}
+:root[data-newyear] .starred-row > .star-inline{margin-inline:32px}
+:root[data-newyear] .starred-row .term-details{margin-top:0}
+:root[data-newyear] .starred-row .word-content > :last-child{margin-bottom:19px}
+.star-columns .starred-row[hidden]{display:none}
+.star-inline{display:grid;grid-template-rows:1fr;transition:grid-template-rows .32s ease}
+.star-inline[inert]{grid-template-rows:0fr}
+.star-inline>.word-content{overflow:hidden;min-height:0;min-width:0}
+.star-inline .term-details{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+@media(min-width:720px){.star-columns{grid-template-columns:repeat(2,minmax(0,1fr))}.star-columns>div{display:grid;min-width:0}}
+@media(prefers-reduced-motion:reduce){.star-inline{transition:none}}
+
+/* 新年版玻璃的底色、邊緣反光與景深。共用台北夜景的冷色和煙火的暖光。 */
+:root[data-newyear] {
+  --ny-tint: 250 250 255;
+  --ny-light: 255 255 255;
+  --ny-shade: 45 54 105;
+  --ny-edge: rgb(255 255 255 / .72);
+  --ny-shadow: rgb(37 43 98 / .13);
+  --ny-bright: rgb(255 255 255 / .94);
+  --ny-dock: rgb(245 246 255 / .13);
+  --ny-selected: rgb(255 255 255 / .33);
+  --ny-sheen: linear-gradient(132deg, rgb(var(--ny-light) / .27), transparent 29% 72%, rgb(var(--ny-light) / .12));
+  --ny-rim: inset 0 1px 1px var(--ny-bright), inset 1px 0 2px rgb(255 255 255 / .3),
+    inset 0 -1px 1px rgb(var(--ny-shade) / .14), inset -2px -3px 8px rgb(var(--ny-light) / .14);
+  --ny-raised: var(--ny-rim), 0 3px 6px rgb(var(--ny-shade) / .06), 0 12px 32px var(--ny-shadow);
+  --ny-control: var(--ny-rim), 0 3px 10px var(--ny-shadow);
+  --ny-diffuse: blur(8px) saturate(158%);
+  --ny-clear: blur(3.5px) saturate(168%);
+  --ny-popup-filter: blur(22px) saturate(155%);
+  --card: rgb(var(--ny-tint) / .63);
+  --glass: rgb(var(--ny-tint) / .34);
+  --muted: #4a506f;
+  --accent: #434886;
+  --seasonal-secondary: #71562b;
+  --accent-fill: #505c9c;
+  --ink: #242941;
+}
+:root[data-newyear][data-theme="dark"] {
+  --ny-tint: 17 29 55;
+  --ny-light: 190 209 255;
+  --ny-shade: 3 9 30;
+  --ny-shadow: rgb(3 6 24 / .25);
+  --ny-edge: rgb(232 235 255 / .27);
+  --ny-bright: rgb(245 247 255 / .54);
+  --ny-dock: rgb(13 25 48 / .17);
+  --ny-selected: rgb(212 225 255 / .16);
+  --ny-sheen: linear-gradient(132deg, #cce3ff1a, transparent 30% 70%, #f8dbb00d);
+  --card: rgb(var(--ny-tint) / .64);
+  --glass: rgb(var(--ny-tint) / .34);
+  --muted: #d7dff4;
+  --accent: #ffdea4;
+  --accent-fill: #edcb8a;
+  --seasonal-secondary: #e5ddff;
+}
+
+/* 卡片折射的是背景，內容與插圖留在玻璃前方。長文與對話框多保留一層底色。 */
+:root[data-newyear] :is(.hero,.mode,.panel,details,.resume,.storage-warning,.season-picker) {
+  border: 1px solid var(--ny-edge);
+  box-shadow: var(--ny-raised);
+  background-color: var(--card);
+  -webkit-backdrop-filter: var(--ny-diffuse);
+  backdrop-filter: var(--ny-diffuse);
+}
+:root[data-newyear] :is(.hero,.mode,.panel)[data-seasonal-print] {
+  background-image: var(--card-pattern), var(--ny-sheen);
+  background-repeat: repeat, no-repeat;
+  background-size: 720px 930px, 100% 100%;
+}
+:root[data-newyear] :is(.hero,.mode) { background-color: rgb(var(--ny-tint) / .46); }
+:root[data-newyear] :is(.quiz,.cloze-quiz,.reading) > .panel { background-color: rgb(var(--ny-tint) / .72); }
+:root[data-newyear] :is(.result-banner,.rank-winner,.rank-last,.feedback) { box-shadow: var(--ny-control); }
+:root[data-newyear] .result-banner {
+  background: linear-gradient(120deg, #304280dc, #5c427dbf), var(--ny-sheen);
+  -webkit-backdrop-filter: var(--ny-diffuse);
+  backdrop-filter: var(--ny-diffuse);
+}
+:root[data-newyear] :is(.rank-winner,.rank-last) { background-image: linear-gradient(118deg,#fff4,transparent 55%,#fffae32b); }
+:root[data-newyear] :is(.panel,dialog,details) :is(.panel,details) {
+  background-color: rgb(var(--ny-tint) / .31);
+  box-shadow: var(--ny-rim);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:root[data-newyear] :is(dialog,.profile-menu) {
+  color: var(--ink);
+  background: var(--ny-sheen), rgb(var(--ny-tint) / .65);
+  border: 1px solid var(--ny-edge);
+  box-shadow: var(--ny-raised), 0 16px 65px var(--ny-shadow);
+  -webkit-backdrop-filter: var(--ny-popup-filter);
+  backdrop-filter: var(--ny-popup-filter);
+}
+:root[data-newyear] .newyear-greeting .christmas-dialog-content > form:last-child {
+  background: linear-gradient(transparent, rgb(var(--ny-tint) / .72));
+}
+:root[data-newyear] :is(.profile-menu,.hero,.glass-control,.choice,.secondary,.star,.study-phrases .term,.add-symbol)::after {
+  content: none;
+}
+:root[data-newyear] :is(.glass-control,.secondary,.star,.choice,.custom-circle,.season-picker,.pronunciation button,
+  .icon-button,.photo-button,.profile-symbol.add-symbol,input:not([type=file]),textarea,select,.study-phrases .term) {
+  background: var(--ny-sheen), var(--glass);
+  border: 1px solid var(--ny-edge);
+  box-shadow: var(--ny-control);
+  -webkit-backdrop-filter: var(--ny-clear);
+  backdrop-filter: var(--ny-clear);
+}
+:root[data-newyear] :is(#current-profile,#star-search,#reminder-dialog textarea) {
+  background: var(--ny-sheen), rgb(var(--ny-tint) / .49);
+  border-color: var(--ny-edge);
+}
+:root[data-newyear] :is(input,textarea)::placeholder { color: var(--muted); opacity: .86; }
+/* 不讓底部選單遮住短頁的版本號。 */
+:root[data-newyear] body:has(.glass-dock:not([hidden])) .study-screen {
+  min-height: calc(100dvh - 220px - var(--dock-bottom) - env(safe-area-inset-top,0px));
+}
+:root[data-newyear] :is(.footer,.profile-heading,.profile-tile,.profile-picker > .muted,#star-count) {
+  text-shadow: 0 1px 5px rgb(var(--ny-tint) / .82);
+}
+:root[data-newyear] .profile-picker > .muted {
+  margin: 18px auto 0;
+  max-width: 38em;
+  padding: 12px 22px;
+  color: var(--ink);
+  background: var(--glass);
+  border-radius: var(--window-radius);
+  box-shadow: var(--ny-rim);
+  -webkit-backdrop-filter: var(--ny-clear);
+  backdrop-filter: var(--ny-clear);
+}
+:root[data-newyear] progress {
+  background: var(--glass);
+  box-shadow: var(--ny-rim);
+  -webkit-backdrop-filter: var(--ny-clear);
+  backdrop-filter: var(--ny-clear);
+}
+:root[data-newyear] progress::-webkit-progress-bar { background: transparent; }
+:root[data-newyear] progress::-webkit-progress-value {
+  background: linear-gradient(to bottom, #fff4, transparent 65%), var(--accent-fill);
+  box-shadow: inset -2px 0 2px var(--ny-bright);
+}
+:root[data-newyear] progress::-moz-progress-bar {
+  background: linear-gradient(to bottom, #fff4, transparent 65%), var(--accent-fill);
+  box-shadow: inset -2px 0 2px var(--ny-bright);
+}
+:root[data-newyear] .photo-button { padding-inline: 13px; }
+:root[data-newyear] .profile-symbol { box-shadow: var(--ny-raised), inset 0 -10px 16px #162f6944; }
+:root[data-newyear] .profile-card:hover { background: transparent; border-color: transparent; }
+:root[data-newyear] :is(.primary:enabled,.season-picker a[aria-current=true]) {
+  background: linear-gradient(130deg, #ffffff1f, transparent 46%, #14144810), color-mix(in srgb,var(--accent-fill) 94%,transparent);
+  border: 1px solid #ffffff55;
+  color: white;
+  box-shadow: var(--ny-control);
+}
+:root[data-newyear][data-theme=dark] :is(.primary:enabled,.season-picker a[aria-current=true]) { color: #172443; }
+:root[data-newyear] .choice {
+  border-color: color-mix(in srgb,var(--ny-edge),var(--accent) 23%);
+  box-shadow: var(--ny-rim), 0 2px 6px rgb(var(--ny-shade) / .05);
+}
+:root[data-newyear] :is(.letter,.part-badge,.term-star[aria-pressed=true],.changelog-groups button[aria-pressed=true]) {
+  background: color-mix(in srgb,var(--accent) 12%,var(--glass));
+  box-shadow: inset 0 1px 2px var(--ny-edge);
+}
+:root[data-newyear] .star[aria-pressed=true] { background: #ffe8aacf; color: #594219; border-color: #fbda89; }
+:root[data-newyear] :is(.choice.correct,.feedback:not(.incorrect)) {
+  background: var(--ny-sheen), color-mix(in srgb,var(--correct-bg) 92%,transparent);
+  border-color: var(--correct-line);
+}
+:root[data-newyear] :is(.choice.wrong,.feedback.incorrect) {
+  background: var(--ny-sheen), color-mix(in srgb,var(--red-bg) 92%,transparent);
+  border-color: color-mix(in srgb,var(--red) 65%,transparent);
+}
+:root[data-newyear] :is(button,a,input,textarea,summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+/* 手機點過頭像後可能一直處於懸停狀態，鍵盤提示交由外層按鈕顯示。 */
+:root[data-newyear] button.remind-avatar:hover .rank-avatar { outline: none; }
+
+/* Dock 固定在內容上方。外緣保留較清楚的即時影像，文字下方的中央區較柔和。 */
+:root[data-newyear] .glass-dock {
+  --ny-glint: 11%;
+  --ny-spot: var(--ny-glint);
+  background: transparent;
+  border-color: var(--ny-edge);
+  box-shadow: var(--ny-raised), 0 1px 2px #10163229;
+}
+:root[data-newyear] .glass-dock::before {
+  /* 手機版用柔焦底層消除原字的重影，上層畫布負責呈現折射後的細節。 */
+  background: var(--ny-dock);
+  -webkit-backdrop-filter: saturate(178%) blur(4.5px);
+  backdrop-filter: saturate(178%) blur(4.5px);
+}
+:root[data-newyear] .glass-dock[data-lens]::before {
+  backdrop-filter: saturate(164%) blur(.52px) url("#ny-lens") blur(.45px);
+}
+:root[data-newyear] .glass-dock .ny-edge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+  filter: blur(.38px) saturate(1.15);
+  opacity: .8;
+}
+:root[data-newyear] .glass-dock::after {
+  display: block;
+  inset: 0;
+  padding: 0;
+  -webkit-mask: none;
+  mask: none;
+  background:
+    radial-gradient(ellipse 24% 14% at var(--ny-spot) 0%,var(--ny-bright),transparent),
+    radial-gradient(ellipse 22% 12% at calc(100% - var(--ny-glint)) 100%,var(--ny-edge),transparent),
+    linear-gradient(155deg,#fff2,transparent 24% 75%,#fff2);
+  box-shadow: inset 0 0 0 1px #edfbff99, inset 0 2px 4px #ffffff55,
+    inset 4px 0 8px #82dbff4a, inset -4px 0 8px #ffc7eb4a;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+/* 柔焦集中在圖示和文字下方。圓弧兩端、上下緣讓背景細節通過。 */
+:root[data-newyear] .ny-dock-core {
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(var(--ny-tint) / .53);
+  -webkit-backdrop-filter: blur(3.6px);
+  backdrop-filter: blur(3.6px);
+  -webkit-mask: linear-gradient(transparent 9%,black 36% 67%,transparent 92%),linear-gradient(90deg,transparent,black 10% 90%,transparent);
+  mask: linear-gradient(transparent 9%,black 36% 67%,transparent 92%),linear-gradient(90deg,transparent,black 10% 90%,transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  transition: opacity .23s ease-out;
+}
+:root[data-newyear] .glass-dock[data-flowing] .ny-dock-core { opacity: .75; transition-duration: .08s; }
+:root[data-newyear] .glass-dock > button {
+  background: transparent;
+  text-shadow: 0 0 3px rgb(var(--ny-tint)), 0 0 7px rgb(var(--ny-tint) / .9);
+}
+:root[data-newyear] .glass-dock > button svg { filter: drop-shadow(0 0 2px rgb(var(--ny-tint) / .94)); }
+:root[data-newyear] .glass-dock .dock-highlight::before {
+  inset: calc(50% - 26.5px) max(0px, calc(50% - 41px));
+  border-radius: 999px;
+  background: var(--ny-sheen), var(--ny-selected);
+  border-color: var(--ny-edge);
+  box-shadow: var(--ny-control);
+  -webkit-backdrop-filter: blur(1.15px) saturate(146%);
+  backdrop-filter: blur(1.15px) saturate(146%);
+  transition: transform 455ms var(--motion-spring), border-radius 380ms var(--motion-ease), background-color 250ms;
+}
+:root[data-newyear] .glass-dock .dock-highlight::after { content: none; }
+:root[data-newyear] .ny-drag-lens {
+  position: absolute;
+  /* 預留左右兩端的鏡片外框與陰影，與繪圖座標的留白一致。 */
+  inset: -16px -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 32px);
+  z-index: 4;
+  pointer-events: none;
+  visibility: hidden;
+}
+/* 按鈕持續接收觸控和鍵盤事件，僅在滑動期間把字形與圖案交給透鏡繪製。 */
+:root[data-newyear] .glass-dock[data-drag-glass] .ny-drag-lens { visibility: visible; }
+:root[data-newyear] .glass-dock[data-drag-glass] > button > * { opacity: 0; transition: none; transform: none; }
+/* 拖曳中的外框已由畫布沿著折射邊界繪製，隱藏原本的按鈕底色與內框。 */
+:root[data-newyear] .glass-dock[data-drag-glass] .dock-highlight {
+  visibility: hidden;
+  transition: none;
+}
+:root[data-newyear] .glass-dock[data-drag-glass] .dock-highlight::before { content: none; }
+:root[data-newyear] .glass-dock.is-pressing:not([data-drag-glass]) .dock-highlight::before {
+  inset: calc(50% - 26.5px) max(0px, calc(50% - 41px));
+  border-radius: 999px;
+  background: radial-gradient(ellipse at 50% 15%,#fff5,transparent 60%), var(--ny-selected);
+  box-shadow: var(--ny-rim), 0 6px 22px var(--ny-shadow), inset 0 -3px 10px rgb(var(--ny-light) / .23);
+}
+@media (prefers-reduced-motion:no-preference) {
+  /* 放大以整欄正中央為基準，Android 保留對應可視範圍底端的位移。 */
+  :root[data-newyear] .glass-dock {
+    transform: translate(-50%, var(--ny-nav-y, 0%)) scale(1);
+    transform-origin: center;
+    transition: transform 240ms cubic-bezier(.26,.82,.22,1);
+  }
+  :root[data-newyear][data-android] .glass-dock { --ny-nav-y: -100%; }
+  :root[data-newyear] .glass-dock.is-pressing {
+    transform: translate(-50%, var(--ny-nav-y, 0%)) scale(1.035);
+    transition: transform 245ms cubic-bezier(.35,.05,.22,1);
+  }
+  :root[data-newyear] .glass-dock.is-pressing:not([data-drag-glass]) .dock-highlight::before {
+    transform: scale(1.214,1.313);
+    transition-duration: 210ms;
+  }
+  :root[data-newyear] :is(.primary,.secondary,.choice,.custom-circle,.star,.glass-control,.profile-card,
+    .season-picker a,.photo-button,.pronunciation button,.icon-button,.profile-menu button,.example-card.panel):not(:disabled) {
+    transition: transform 420ms cubic-bezier(.22,1.52,.4,1), box-shadow 250ms, background-color 180ms;
+  }
+  /* 按壓時只讓整張卡片縮放，內層不再畫第二圈玻璃。 */
+  :root[data-newyear] .star-columns .starred-row {
+    transition: transform 330ms var(--motion-spring);
+    transform-origin: center 42px;
+  }
+  :root[data-newyear] .star-columns .starred-row:has(> .star-summary:is(:active,[data-pressing],[data-ny-pressed])) {
+    transform: scale(.98);
+    transition-duration: 105ms;
+  }
+  :root[data-newyear] .starred-row > .star-summary[data-ny-pressed] {
+    background-image: radial-gradient(ellipse 80px 52px at var(--ny-x) var(--ny-y),rgb(255 255 255 / .3),transparent);
+  }
+  :root[data-newyear] :is(#current-profile,#star-search,#reminder-dialog textarea,button:not(.term,.brand,.example-card,.profile-card,.remind-avatar,.star-summary),.season-picker a,summary,input,textarea)[data-ny-pressed]:not([data-nav]) {
+    background-image: radial-gradient(ellipse 80px 52px at var(--ny-x) var(--ny-y),rgb(255 255 255 / .44),transparent);
+    box-shadow: var(--ny-rim), 0 2px 5px var(--ny-shadow);
+  }
+  :root[data-newyear] :is(.primary,.secondary,.choice,.custom-circle,.glass-control,.star,.season-picker a,
+    .photo-button,.pronunciation button,.icon-button,.profile-menu button,.example-card.panel)[data-ny-pressed] {
+    transform: scale(.975,.932);
+    transition-duration: 100ms;
+  }
+  :root[data-newyear] .profile-card[data-ny-pressed] .profile-symbol { box-shadow: var(--ny-control), inset 0 0 30px #ffffff7d; }
+  :root[data-newyear] .example-card.panel[data-ny-pressed] { background-color: rgb(var(--ny-tint) / .83); }
+}
+/* 各平台的彈窗保持同一層柔焦，按鈕和輸入框沿用外層已模糊的背景。 */
+:root[data-newyear] {
+  --ny-popup-filter: blur(12px) saturate(145%);
+  --ny-diffuse: blur(6px) saturate(150%);
+}
+:root[data-newyear] :is(dialog,.profile-menu) {
+  --ny-clear: none;
+  box-shadow: var(--ny-rim), 0 9px 26px var(--ny-shadow);
+}
+:root[data-newyear] :is(.primary,.secondary,.choice,.custom-circle,.star,.glass-control,.profile-card,
+  .season-picker a,.photo-button,.pronunciation button,.icon-button,.profile-menu button,.example-card.panel):not(:disabled) {
+  transition-property: transform;
+}
+/* Dock 下方已有模糊底層，避免 Chrome 每幀對遮罩與折射結果再進行兩次模糊。 */
+:root[data-newyear] .ny-dock-core {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:root[data-newyear] .glass-dock .ny-edge { filter: none; opacity: .68; }
+/* 讓光線沿卡片邊緣掠過。由捲動位置驅動，停止滑動時不必持續跑動畫。 */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion:no-preference) and (prefers-reduced-transparency:no-preference) {
+    /* 圓角只裁切圖案，不另外建立捲動容器，讓卡片和內層按鈕都跟著頁面移動。 */
+    :root[data-newyear] :is(.hero,.mode) { overflow: clip; }
+    :root[data-newyear] :is(.hero,.mode,.ranking-panel,.quiz>.panel,.cloze-quiz>.panel,.season-picker,.primary,.secondary,.choice) {
+      position: relative;
+      view-timeline: --ny-surface block;
+    }
+    :root[data-newyear] :is(.hero,.mode,.ranking-panel,.quiz>.panel,.cloze-quiz>.panel,.season-picker,.primary,.secondary,.choice)::after {
+      content: "";
+      display: block;
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      pointer-events: none;
+      padding: 1.5px;
+      background: linear-gradient(115deg,transparent 30%,#fff2 42%,#fffe 50%,#deebff66 54%,transparent 70%) 100% 50% / 280% 100%;
+      -webkit-mask: linear-gradient(black 0 0) content-box,linear-gradient(black 0 0);
+      mask: linear-gradient(black 0 0) content-box,linear-gradient(black 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      animation: ny-reflection linear both;
+      animation-timeline: --ny-surface;
+    }
+  }
+}
+@keyframes ny-reflection {
+  from { background-position: 100% 50%; }
+  to { background-position: 0 50%; }
+}
+@media (prefers-reduced-motion:reduce) {
+  :root[data-newyear] .glass-dock .dock-highlight::before { transform: none; transition: none; }
+}
+/* 降低透明度或瀏覽器沒有背景濾鏡時，保留文字與答題結果的對比。 */
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))) {
+  :root[data-newyear] :is(.ny-edge,.ny-dock-core) { display: none; }
+  :root[data-newyear][data-theme] { --ny-dock: var(--paper); --card: var(--paper); --glass: var(--paper); }
+}
+@media (prefers-reduced-transparency:reduce), (prefers-contrast:more) {
+  :root[data-newyear][data-theme] {
+    --ny-dock: var(--paper);
+    --ny-clear: none;
+    --ny-diffuse: none;
+    --card: var(--paper);
+    --glass: var(--paper);
+  }
+  :root[data-newyear] :is(.mode,.hero,.panel,dialog,.profile-menu,#star-search,#current-profile,textarea,.season-picker) {
+    background: var(--paper) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  :root[data-newyear] .glass-dock { background: var(--paper); }
+  :root[data-newyear] .glass-dock .dock-highlight::before { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  :root[data-newyear] .glass-dock::before,:root[data-newyear] .glass-dock::after, :root[data-newyear] :is(.ny-edge,.ny-dock-core) { display: none; }
+}
+
+/* 玻璃展開至接近原尺寸時，兩角的煙火再跟著浮現。 */
+:root[data-newyear] #custom-help[data-festive-frame]::before { width: 58px; height: 58px; left: -20px; top: -23px; }
+:root[data-newyear] #custom-help .dialog-top h2 { padding-left: 8px; }
+:root[data-newyear] [data-ny-liquid] {
+  transform-origin: center;
+  will-change: transform;
+}
+:root[data-newyear] dialog[data-ny-liquid]:not([data-popup-returning])::before,
+:root[data-newyear] dialog[data-ny-liquid]:not([data-popup-returning])::after {
+  animation: ny-popup-accent 138ms 171ms ease-out both;
+}
+@keyframes ny-popup-accent { from { opacity: 0; } to { opacity: 1; } }
+:root[data-newyear] [data-ny-liquid][data-popup-returning] > * {
+  transition: opacity 120ms ease-out;
+}
+:root[data-newyear] .custom-help-anchor:has(#custom-help[data-popup-returning]) > .custom-help {
+  visibility: visible;
+}
+@media not ((prefers-reduced-transparency: reduce) or (prefers-contrast: more)) {
+  :root[data-newyear] :is(#profile-menu,#custom-help,#ranking-help-dialog,#history-modal,#custom-dialog,#reminder-dialog) {
+    -webkit-backdrop-filter: var(--ny-popup-filter) !important;
+    backdrop-filter: var(--ny-popup-filter) !important;
+  }
+}

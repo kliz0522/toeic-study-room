@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+<defs>
+ <linearGradient id="glass"><stop stop-color="#263b71"/><stop offset=".5" stop-color="#71c4ce"/><stop offset=".51" stop-color="#4076a5"/><stop offset="1" stop-color="#152453"/></linearGradient>
+ <g id="floor"><path d="M-22 0H22L17 23H-17Z" fill="url(#glass)" stroke="#f7d595" stroke-width="2"/><path d="M-18 6H18M-16 12H16" stroke="#e8edf7" stroke-dasharray="3 2"/></g>
+</defs>
+<g transform="translate(160 0)"><path d="M0 8V58" stroke="#d7ae69" stroke-width="4"/><path fill="url(#glass)" d="M-10 44H10V82H-10Z M-18 244H18L34 312H-34Z"/>
+<use href="#floor" y="64"/>
+<use href="#floor" y="87"/>
+<use href="#floor" y="110"/>
+<use href="#floor" y="133"/>
+<use href="#floor" y="156"/>
+<use href="#floor" y="179"/>
+<use href="#floor" y="202"/>
+<use href="#floor" y="225"/>
+<path d="M-31 278H31M-27 262H27M-35 301H35" stroke="#ffeab9" stroke-width="3"/></g>
+<g stroke="#f8c877" stroke-width="4" stroke-linecap="round" fill="none"><path d="M75 65V44M75 85V106M65 75H44M85 75H106M82 68L98 52M68 82L52 98M68 68L52 52M82 82L98 98"/><path d="M242 127V100M242 147V174M232 137H205M252 137H279M249 130L267 112M235 144L217 162M235 130L217 112M249 144L267 162"/></g>
+</svg>

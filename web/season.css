@@ -1,0 +1,118 @@
+[data-newyear] .page-scroll{position:relative;z-index:1}
+[data-newyear] .brand-mark{position:relative;background:linear-gradient(145deg,#e85d68,var(--seasonal-primary) 74%);box-shadow:inset 0 1px 1px #fff9,0 4px 14px var(--shadow)}
+[data-newyear][data-theme="dark"] .brand-mark{background:linear-gradient(145deg,#44b37b,var(--seasonal-primary) 74%)}
+[data-newyear] .brand-mark::after{content:"";position:absolute;width:27px;height:23px;left:12px;top:-12px;transform:rotate(15deg);background:linear-gradient(140deg,transparent 43%,#d9384b 44% 77%,#fffaf0 78%);border-radius:8px 15px 5px 5px;pointer-events:none}
+[data-newyear] .top-inner{border-bottom:1px solid color-mix(in srgb,var(--seasonal-primary) 25%,transparent)}
+[data-newyear] .hero{background:linear-gradient(115deg,#fffdf5e8,#ffffff80);border-color:color-mix(in srgb,var(--seasonal-primary) 18%,transparent)}
+[data-newyear] .hero-art{font-size:0;border:0;background-image:var(--christmas-tree);background-position:center;background-size:contain;background-repeat:no-repeat}
+[data-newyear] .hero-art small{visibility:hidden}
+[data-newyear] .eyebrow,[data-newyear] .mode-tag{color:var(--seasonal-secondary)}
+[data-newyear] .mode{position:relative;overflow:hidden}
+[data-newyear] .mode::before{content:"";position:absolute;right:14px;top:12px;width:56px;height:56px;background:var(--christmas-bell) center/contain no-repeat;opacity:.2;pointer-events:none}
+[data-newyear] .mode:nth-child(2)::before{background-image:var(--christmas-gift)}
+[data-newyear] .mode:nth-child(3)::before{background-image:var(--christmas-tree)}
+[data-newyear] .primary{background:var(--accent-fill)}
+[data-newyear] .primary:hover{background:color-mix(in srgb,var(--accent-fill),#fff 9%)}
+[data-newyear] .primary:disabled{background:var(--light-green);color:var(--muted);border-color:var(--line)}
+[data-newyear] .letter{background:repeating-linear-gradient(135deg,transparent 0 7px,color-mix(in srgb,var(--seasonal-primary) 10%,transparent) 7px 10px),var(--light-green);color:var(--accent)}
+[data-newyear] .choice{position:relative;padding-inline-end:40px}
+[data-newyear] .choice::before{content:"";position:absolute;right:10px;top:50%;width:23px;height:27px;transform:translateY(-50%);background:var(--christmas-gift) center/contain no-repeat;opacity:.26;pointer-events:none}
+[data-newyear] .choices>li:nth-child(2n) .choice::before{background-image:var(--christmas-holly)}
+[data-newyear] .choices>li:nth-child(3n) .choice::before{background-image:var(--christmas-bell)}
+[data-newyear] .choice.correct{background:var(--correct-bg)}
+[data-newyear] .choice.wrong{background:var(--red-bg)}
+[data-newyear] .result-banner{background:linear-gradient(130deg,var(--seasonal-primary),var(--seasonal-secondary));color:#fffdf4}
+[data-newyear] .score,[data-newyear] .result-banner .eyebrow{color:#fffdf4}
+[data-newyear] .study-dialog{--surface-glass:var(--word-glass);background:var(--word-glass);border-color:#ffffffdc}
+[data-newyear] .study-dialog .dialog-top{padding-inline-end:12px;background:var(--christmas-holly) right center/33px 33px no-repeat}
+[data-newyear] .study-dialog .dialog-top:has(.icon-button){background-position:right 38px center}
+[data-newyear] .profile-menu{background:var(--dialog-glass)}
+[data-newyear] .profile-symbol.color-1{background:radial-gradient(circle at 28% 15%,#f69a9e,#cf3648 66%,#ae2537)}
+[data-newyear] .profile-symbol.color-2{background:radial-gradient(circle at 28% 15%,#8ad1a9,#14895c 66%,#076a43)}
+[data-newyear] .resume{background:var(--light-green)}
+[data-newyear] .christmas-greeting{width:min(510px,calc(100vw - 30px));padding:20px 25px 27px;text-align:center;background:#fffaf1;overflow:auto}
+.christmas-greeting .dialog-top{display:flex;align-items:center;justify-content:space-between;background:none!important;padding:0!important}
+.christmas-kicker{color:var(--seasonal-secondary);font-size:.75rem;font-weight:800;letter-spacing:.12em}
+.christmas-greeting .icon-button{min-width:40px;min-height:40px;font-size:1.6rem}
+.christmas-greeting h2{font-family:Georgia,"Times New Roman",serif;color:var(--seasonal-primary);font-size:clamp(1.6rem,6vw,2.3rem);letter-spacing:-.035em;line-height:1.2;margin:0 0 13px}
+.christmas-greeting p{color:var(--muted);line-height:1.8;margin-bottom:12px}
+.christmas-greeting-icons{display:flex;justify-content:center;gap:10px;margin:0 auto 16px}
+.christmas-greeting-icons svg{width:34px;height:34px}
+.christmas-greeting .primary{min-width:155px}
+.ranking-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.ranking-toolbar h2{margin:0}
+.ranking-help-button{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;font-size:1.3rem;border-radius:14px}
+.rank-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;background:var(--light-green);border:2px solid #fff}
+[data-newyear] .rank-winner{background:#ffed9e;color:#553d0e;border-radius:13px}
+[data-newyear] .rank-last{background:#e8d2ba;color:#573f2c;border-radius:13px}
+.history-launch{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;margin-top:20px;padding-inline:18px;text-align:start}
+
+[data-newyear] .ranking-list li{grid-template-columns:2rem 36px minmax(0,1fr) auto;padding-inline:8px}.rank-avatar-fallback{display:grid;place-items:center;font-weight:800}.ranking-toolbar{flex-wrap:wrap}.ranking-toolbar h2{flex:1;min-width:145px}.history-modal{max-height:85dvh;overflow:auto}
+
+/* Festive print stays behind text and leaves all controls clickable. */
+[data-newyear] :is(.hero,.mode,.ranking-panel,.reading>.panel,.quiz>.panel,.example-card){background-image:var(--card-pattern,var(--christmas-pattern));background-size:720px 930px;background-repeat:repeat}
+[data-newyear] dialog[data-festive-frame]{overflow:visible}
+.christmas-dialog-content{max-height:calc(80dvh - 50px);overflow:auto;overscroll-behavior:contain;padding:4px;margin:-4px}
+[data-newyear] dialog[data-festive-frame]::before,[data-newyear] dialog[data-festive-frame]::after{content:"";display:block;position:absolute;pointer-events:none;z-index:5;border:0;box-shadow:none;filter:none;backdrop-filter:none;inset:auto;width:85px;height:60px;background:var(--christmas-holly) center/contain no-repeat;top:-24px;left:-15px;transform:rotate(-15deg)}
+[data-newyear] dialog[data-festive-frame]::after{left:auto;right:-12px;top:auto;bottom:-25px;background-image:var(--christmas-bell);transform:rotate(15deg);width:65px;height:65px}
+[data-newyear] .rank-avatar{width:44px;height:44px}
+[data-newyear] .ranking-list li{grid-template-columns:2rem 44px 1fr auto}
+[data-newyear] .ranking-help-button{border-radius:50%}
+
+[data-newyear] dialog[data-festive-frame]::before,[data-newyear] dialog[data-festive-frame]::after{mask:none;-webkit-mask:none;opacity:1;padding:0;border-radius:0;-webkit-backdrop-filter:none}
+
+/* Keep the changelog as one bounded native touch scroller. */
+#changelog-dialog>.christmas-dialog-content{display:flex;flex-direction:column;overflow:hidden;min-height:0;max-height:calc(76dvh - 44px)}
+#changelog-dialog .dialog-top,#changelog-dialog .changelog-groups{flex-shrink:0}
+#changelog-dialog .changelog-list{flex:1 1 auto;min-height:0;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+:root[data-android] :is(dialog,.profile-menu,.glass-control,.secondary,.star,.choice,.custom-circle){-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-android] :is(dialog,.profile-menu,.glass-control,.secondary,.star,.choice,.hero,.dock-highlight)::after,:root[data-android] .dock-highlight::before{-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-android] .glass-dock::before{-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+:root[data-android] .glass-dock::after{-webkit-backdrop-filter:none;backdrop-filter:none}
+
+:root[data-android] .dock-highlight{transition-property:transform;transition-duration:280ms}
+
+/* Ranking columns align across both independent cards. */
+[data-newyear] .ranking-help-button{display:grid;place-items:center;padding:0;line-height:1}
+[data-newyear] .ranking-panel{margin-block:0 18px;background-image:var(--card-pattern,var(--christmas-pattern));background-size:720px 930px}
+.ranking-panel h3{margin-top:0}
+[data-newyear] .ranking-columns,[data-newyear] .ranking-list li{display:grid;grid-template-columns:64px minmax(110px,1fr) 65px;align-items:center;gap:8px;padding-inline:8px}
+.ranking-columns{color:var(--muted);font-size:.8rem;padding-bottom:8px}
+.ranking-columns>span:nth-child(2),.rank-scores{text-align:center;font-variant-numeric:tabular-nums}
+.ranking-columns>span:last-child,.rank-total{text-align:right;white-space:nowrap}
+.rank-identity{position:relative;display:flex;align-items:center;min-height:48px;width:44px;justify-self:start}
+.rank-award{position:absolute;left:50%;top:-24px;transform:translateX(-50%);font-size:1.35rem;line-height:1.2;width:28px;height:24px;text-align:center}
+.rank-award svg{display:block;width:28px;height:24px}
+.weekly-final .ranking-list li{padding-block:24px 10px}
+button:focus,button:focus-visible{outline:none;text-decoration:none}
+
+[data-popup-origin-hidden]{opacity:0!important;pointer-events:none!important}
+/* One blur surface per popup. Festive pseudo-elements only draw ornaments. */
+[data-newyear] dialog,[data-newyear] .profile-menu,:root[data-android][data-newyear] dialog,:root[data-android][data-newyear] .profile-menu{-webkit-backdrop-filter:blur(18px) saturate(125%);backdrop-filter:blur(18px) saturate(125%)}
+[data-newyear] .study-dialog{background:rgba(255,255,249,.78)}
+[data-newyear] dialog::after,[data-newyear] .profile-menu::after{-webkit-backdrop-filter:none;backdrop-filter:none}
+
+[data-popup-returning]>*,[data-popup-returning]::before,[data-popup-returning]::after{opacity:0!important;transition:opacity 120ms ease-out;pointer-events:none}
+/* Sample blur while open, then return a lightweight surface. Scaling a live
+   backdrop filter can stall iOS's compositor and leave a blank cached bubble. */
+[data-newyear] [data-popup-returning]{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;will-change:transform,opacity}
+dialog[data-popup-returning]::backdrop{animation:popup-backdrop-out 260ms ease-out both}
+@keyframes popup-backdrop-out{from{opacity:1}to{opacity:0}}
+:root:has(dialog[open]):not(:has(dialog[open]:not([data-popup-returning]))){--status-bar-color:var(--page-top)}
+@media(prefers-reduced-transparency:reduce){[data-newyear] dialog,[data-newyear] .profile-menu{background:#fffdf5;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+#ranking-help-dialog[data-anchored]{position:fixed;inset:auto;margin:0;left:var(--anchor-left);top:var(--anchor-top);width:var(--anchor-width);max-height:calc(100dvh - var(--anchor-top) - 16px)}
+#ranking-help-dialog[data-anchored] .christmas-dialog-content{max-height:calc(100dvh - var(--anchor-top) - 62px)}
+[data-newyear] .profile-menu{inset-block-start:0;transform-origin:center}
+.cloze-passage{margin-bottom:18px}.cloze-text{font-size:1.05rem;line-height:1.95;white-space:normal}.cloze-passage h1{font-size:1.5rem}.cloze-blank{display:inline;padding:2px 5px;border-radius:6px;background:var(--light-green);color:var(--ink)}.cloze-blank.is-current{background:var(--accent-fill);color:#fff;font-weight:800}.cloze-answer h2{font-size:1.1rem}.cloze-quiz .choice{width:100%}.cloze-explanation p{line-height:1.8}.cloze-explanation details{padding:12px}.cloze-quiz>.panel{background-image:var(--christmas-pattern);background-size:720px 930px}
+
+.cloze-text .term{font-weight:400;color:inherit;text-decoration:none;border:0;background:none;padding:0;line-height:inherit}.cloze-text .term:hover{color:var(--accent)}
+
+/* Android keeps the translucent glass but avoids masked blur layers on every
+   option and full-page texture movement during quiz transitions. */
+:root[data-android] :is(.glass-control,.secondary,.star,.choice,.custom-circle,.hero)::after,
+:root[data-android] .glass-dock::after{display:none}
+:root[data-android] :is(.hero,.mode,.panel,.example-card){box-shadow:0 4px 14px var(--shadow)}
+:root[data-android] .example-topic{content-visibility:auto;contain-intrinsic-size:auto 600px}
+:root[data-android][data-newyear] :is(dialog,.profile-menu){-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+:root[data-android][data-newyear] [data-popup-animating]{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.grammar-rationale{margin-top:12px}.grammar-rationale h2{font-size:1rem;margin-bottom:6px}.vocabulary-rationale{line-height:1.7}

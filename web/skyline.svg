@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMax slice">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#263866"/><stop offset=".62" stop-color="#6474be"/><stop offset="1" stop-color="#f1b0a9"/></linearGradient>
+<pattern id="windows" width="16" height="18" patternUnits="userSpaceOnUse"><rect width="16" height="18" fill="#263756"/><path d="M3 4H9V11H3Z" fill="#dab981"/></pattern>
+<g id="tier"><path d="M-45 0H45L36 48H-36Z" fill="#216282" stroke="#ffc883" stroke-width="3"/><path d="M-40 12H40M-37 26H37M-35 38H35" stroke="#b2d6dc" stroke-dasharray="5 3" stroke-width="4"/></g></defs>
+<rect width="800" height="1000" fill="url(#sky)"/><path d="M0 832L170 688L301 763L457 685L608 799L800 670V1000H0Z" fill="#525889"/>
+<g transform="translate(610 0)"><path d="M0 218V324" stroke="#ffdf9b" stroke-width="5"/><path d="M-16 298H16V372H-16Z M-35 736H35L65 925H-65Z" fill="#264e6a"/>
+<use href="#tier" y="352"/>
+<use href="#tier" y="400"/>
+<use href="#tier" y="448"/>
+<use href="#tier" y="496"/>
+<use href="#tier" y="544"/>
+<use href="#tier" y="592"/>
+<use href="#tier" y="640"/>
+<use href="#tier" y="688"/></g>
+<g fill="url(#windows)"><rect x="0" y="810" width="42" height="200"/><rect x="47" y="883" width="42" height="200"/><rect x="94" y="845" width="42" height="200"/><rect x="141" y="918" width="42" height="200"/><rect x="188" y="880" width="42" height="200"/><rect x="235" y="842" width="42" height="200"/><rect x="282" y="915" width="42" height="200"/><rect x="329" y="877" width="42" height="200"/><rect x="376" y="839" width="42" height="200"/><rect x="423" y="912" width="42" height="200"/><rect x="470" y="874" width="42" height="200"/><rect x="517" y="836" width="42" height="200"/><rect x="564" y="909" width="42" height="200"/><rect x="611" y="871" width="42" height="200"/><rect x="658" y="833" width="42" height="200"/><rect x="705" y="906" width="42" height="200"/><rect x="752" y="868" width="42" height="200"/><rect x="799" y="830" width="42" height="200"/></g>
+<path d="M0 943Q108 908 184 955T390 943T668 937T800 930V1000H0Z" fill="#16283b"/></svg>
