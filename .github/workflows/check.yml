@@ -1,0 +1,26 @@
+name: Check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test
+      - name: 檢查提交範圍
+        run: |
+          node --input-type=module <<'JS'
+          import {execFileSync} from 'node:child_process'
+          const files = execFileSync('git',['ls-files','-z'],{encoding:'utf8'}).split('\0').filter(Boolean)
+          const allowed = /^(?:README(?:\.en)?\.md|CONTRIBUTING\.md|CHANGELOG\.md|LICENSE|\.gitignore|package\.json|\.github\/workflows\/check\.yml|docs\/[\w-]+\.md|tests\/[\w-]+\.test\.mjs|server\/[\w-]+\.mjs|web\/(?:[\w-]+\.(?:mjs|css)|index\.html|sw\.js|manifest\.webmanifest|tower\.svg|skyline\.svg))$/
+          if (files.some(file => !allowed.test(file))) throw Error('請檢查未核准的檔案')
+          JS
