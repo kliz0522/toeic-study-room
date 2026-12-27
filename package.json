@@ -1,0 +1,7 @@
+{
+  "name": "toeic-study-room",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=24"},
+  "scripts": {"start": "node server/start.mjs", "test": "node --test"}
+}
